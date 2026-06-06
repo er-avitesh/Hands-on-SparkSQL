@@ -1,0 +1,6 @@
+UserID,Username,Country,AgeGroup,post_count,total_likes,total_retweets,total_engagement,avg_sentiment
+7,@pixel_pusher7,Canada,Senior,12,881,370,1251,0.07999999999999999
+6,@meme_lord6,UK,Teen,10,854,289,1143,0.13999999999999999
+3,@daily_vibes3,US,Teen,10,545,271,816,0.12399999999999997
+4,@pixel_pusher4,UK,Senior,8,632,172,804,-0.3275
+1,@techie421,UK,Adult,8,321,179,500,-0.16249999999999998

@@ -1,14 +1,19 @@
 from pyspark.sql import SparkSession
-from pyspark.sql.functions import explode, split, col
+from pyspark.sql.functions import explode, split, col, trim, count
 
-# Initialize Spark Session
 spark = SparkSession.builder.appName("HashtagTrends").getOrCreate()
 
-# Load posts data
-posts_df = spark.read.option("header", True).csv("input/posts.csv")
+posts_df = spark.read.option("header", True).option("inferSchema", True).csv("/input/posts.csv")
 
-# TODO: Split the Hashtags column into individual hashtags and count the frequency of each hashtag and sort descending
+hashtag_counts = (
+    posts_df
+    .select(explode(split(col("Hashtags"), ",")).alias("hashtag"))
+    .select(trim(col("hashtag")).alias("hashtag"))
+    .groupBy("hashtag")
+    .agg(count("*").alias("frequency"))
+    .orderBy(col("frequency").desc())
+)
 
-
-# Save result
 hashtag_counts.coalesce(1).write.mode("overwrite").csv("outputs/hashtag_trends.csv", header=True)
+
+spark.stop()
