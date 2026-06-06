@@ -1,0 +1,4 @@
+sentiment_label,post_count,avg_likes,avg_retweets,avg_engagement
+Negative,42,77.5,25.214285714285715,102.71428571428571
+Neutral,18,67.88888888888889,28.444444444444443,96.33333333333333
+Positive,40,69.2,25.1,94.3
